@@ -1,16 +1,40 @@
-# React + Vite
+# Course Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Lab 11 manual project for CS-301L Full Stack Web Development. It demonstrates React components, JSX, props and styling with fixed course data.
 
-Currently, two official plugins are available:
+## How to Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Production build:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+npm run preview
+```
 
-## Expanding the Oxlint configuration
+Do not use `npm run vite build`; npm runs scripts by name, and the build script is named `build`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Reusability and Interaction Changes
+
+- `ProgressBar` is a reusable component. It receives `percent`, `label` and `color` as props, so the same bar can be reused with different values.
+- `Button` is a reusable component. Its text comes from `children`, while `disabled` and `onClick` come from props.
+- `Badge` colours now come from a tag-colour map in `CourseCard`; unknown tags still use the Badge default colour.
+- `CourseList` passes a featured note as `children` to the CS-301 card, showing how one card can receive extra content without changing `CourseCard`.
+- Interaction stays in Lab 11 scope: open courses show an enabled Enroll button that calls `onEnroll(code)`, closed courses show a disabled button, and cards lift on hover through CSS Modules.
+
+## Component Tree
+
+```text
+App
+├── Header
+├── CourseList
+│   └── CourseCard
+│       ├── Badge
+│       ├── ProgressBar
+│       └── Button
+└── Footer
+```

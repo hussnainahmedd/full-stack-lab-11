@@ -19,7 +19,9 @@ function CourseList({ courses, onEnroll }) {
           isOpen={course.isOpen}
           tags={course.tags}
           onEnroll={onEnroll}
-        />
+        >
+          {course.code === 'CS-301' && <p>Featured course for this lab.</p>}
+        </CourseCard>
       ))}
     </section>
   );

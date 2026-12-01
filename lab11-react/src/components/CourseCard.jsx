@@ -1,5 +1,22 @@
 import styles from './CourseCard.module.css';
 import Badge from './Badge';
+import Button from './Button';
+import ProgressBar from './ProgressBar';
+
+const tagColors = {
+  React: '#2563eb',
+  NestJS: '#059669',
+  PostgreSQL: '#7c3aed',
+  SQL: '#0891b2',
+  Normalization: '#db2777',
+  Threads: '#ea580c',
+  MPI: '#4f46e5',
+  Trees: '#16a34a',
+  Graphs: '#9333ea',
+  Sorting: '#ca8a04',
+  UML: '#0f766e',
+  Agile: '#be185d',
+};
 
 function CourseCard({ code, title, instructor, credits, progress, isOpen = true, tags = [], onEnroll, children }) {
   // Combine two CSS Module classes depending on a prop
@@ -15,21 +32,17 @@ function CourseCard({ code, title, instructor, credits, progress, isOpen = true,
 
       <div className={styles.tags}>
         {tags.map((tag) => (
-          <Badge key={tag} text={tag} />
+          <Badge key={tag} text={tag} color={tagColors[tag]} />
         ))}
       </div>
 
-      <div className={styles.track}>
-        {/* Inline style: the width depends on the progress prop */}
-        <div className={styles.bar} style={{ width: `${progress}%` }} />
-      </div>
-      <p className={styles.meta}>Course progress: {progress}%</p>
+      <ProgressBar percent={progress} color={isOpen ? '#2563eb' : '#9ca3af'} />
 
       {children}
 
-      <button className={styles.button} disabled={!isOpen} onClick={() => onEnroll(code)}>
+      <Button disabled={!isOpen} onClick={() => onEnroll(code)}>
         {isOpen ? 'Enroll' : 'Registration closed'}
-      </button>
+      </Button>
     </article>
   );
 }
