@@ -1,0 +1,81 @@
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.available {
+  border-top: 5px solid #16a34a;
+}
+
+.unavailable {
+  border-top: 5px solid #9ca3af;
+}
+
+.name {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.role {
+  margin: 0 0 6px;
+  color: #374151;
+  font-weight: bold;
+}
+
+.email {
+  margin: 0 0 8px;
+  color: #6b7280;
+}
+
+.status {
+  margin: 0 0 12px;
+  font-weight: bold;
+}
+
+.available .status {
+  color: #15803d;
+}
+
+.unavailable .status {
+  color: #6b7280;
+}
+
+.levelTrack {
+  height: 10px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.levelFill {
+  height: 100%;
+  background-color: #2563eb;
+}
+
+.levelText {
+  margin: 8px 0 12px;
+  color: #4b5563;
+}
+
+.button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #111827;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #374151;
+}
