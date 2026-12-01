@@ -25,12 +25,15 @@ Do not use `npm run vite build`; npm runs scripts by name, and the build script 
 - `Badge` colours now come from a tag-colour map in `CourseCard`; unknown tags still use the Badge default colour.
 - `CourseList` passes a featured note as `children` to the CS-301 card, showing how one card can receive extra content without changing `CourseCard`.
 - Interaction stays in Lab 11 scope: open courses show an enabled Enroll button that calls `onEnroll(code)`, closed courses show a disabled button, and cards lift on hover through CSS Modules.
+- `CourseControls` adds visible interaction: search by code/title/instructor/tag, filter open or closed courses, and sort by title, progress or credit hours.
+- Enrolling a course updates the summary count and changes that card's button to `Enrolled`, so the same `CourseCard` and `Button` components are reused with new prop values.
 
 ## Component Tree
 
 ```text
 App
 ├── Header
+├── CourseControls
 ├── CourseList
 │   └── CourseCard
 │       ├── Badge

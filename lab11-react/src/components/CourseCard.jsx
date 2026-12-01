@@ -18,7 +18,7 @@ const tagColors = {
   Agile: '#be185d',
 };
 
-function CourseCard({ code, title, instructor, credits, progress, isOpen = true, tags = [], onEnroll, children }) {
+function CourseCard({ code, title, instructor, credits, progress, isOpen = true, isEnrolled = false, tags = [], onEnroll, children }) {
   // Combine two CSS Module classes depending on a prop
   const cardClass = `${styles.card} ${isOpen ? styles.open : styles.closed}`;
 
@@ -36,12 +36,12 @@ function CourseCard({ code, title, instructor, credits, progress, isOpen = true,
         ))}
       </div>
 
-      <ProgressBar percent={progress} color={isOpen ? '#2563eb' : '#9ca3af'} />
+      <ProgressBar percent={progress} color={isEnrolled ? '#16a34a' : isOpen ? '#2563eb' : '#9ca3af'} />
 
       {children}
 
-      <Button disabled={!isOpen} onClick={() => onEnroll(code)}>
-        {isOpen ? 'Enroll' : 'Registration closed'}
+      <Button disabled={!isOpen || isEnrolled} onClick={() => onEnroll(code)}>
+        {isEnrolled ? 'Enrolled' : isOpen ? 'Enroll' : 'Registration closed'}
       </Button>
     </article>
   );

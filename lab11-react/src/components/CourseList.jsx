@@ -1,9 +1,9 @@
 import CourseCard from './CourseCard';
 import styles from './CourseList.module.css';
 
-function CourseList({ courses, onEnroll }) {
+function CourseList({ courses, enrolledIds = [], onEnroll }) {
   if (courses.length === 0) {
-    return <p>No courses available.</p>;
+    return <p>No courses match your search.</p>;
   }
 
   return (
@@ -17,6 +17,7 @@ function CourseList({ courses, onEnroll }) {
           credits={course.credits}
           progress={course.progress}
           isOpen={course.isOpen}
+          isEnrolled={enrolledIds.includes(course.id)}
           tags={course.tags}
           onEnroll={onEnroll}
         >
