@@ -1,25 +1,26 @@
 .header {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #ffffff;
+  padding: 28px 16px;
   text-align: center;
-  padding: 32px 16px 12px;
 }
 
 .title {
   margin: 0;
-  font-size: 40px;
-  color: #111827;
+  font-size: 2rem;
 }
 
 .subtitle {
   margin: 8px 0 0;
-  color: #4b5563;
+  opacity: 0.85;
 }
 
 @media (max-width: 600px) {
   .title {
-    font-size: 28px;
+    font-size: 1.6rem;
   }
 
   .header {
-    padding-top: 22px;
+    padding: 22px 12px;
   }
 }

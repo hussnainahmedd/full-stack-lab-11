@@ -11,7 +11,7 @@ function App() {
 
   return (
     <>
-      <Header />
+      <Header title="Developer Profiles" subtitle="CS-301L: React Basics" />
       <AboutMe />
       <ProfileList profiles={profiles} onContact={handleContact} />
       <Footer />

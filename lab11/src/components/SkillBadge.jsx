@@ -1,15 +1,16 @@
-function SkillBadge({ label, color = "#2563eb" }) {
+// Styled only with inline styles: the colour comes from a prop
+function SkillBadge({ text, color = '#2563eb' }) {
   const badgeStyle = {
-    display: "inline-block",
-    padding: "4px 10px",
-    margin: "0 6px 6px 0",
-    borderRadius: "999px",
-    backgroundColor: color,
-    color: "#ffffff",
-    fontSize: "13px",
+    display: 'inline-block',
+    padding: '2px 10px',
+    borderRadius: '999px',
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    color: '#ffffff',
+    backgroundColor: color, // dynamic value from props
   };
 
-  return <span style={badgeStyle}>{label}</span>;
+  return <span style={badgeStyle}>{text}</span>;
 }
 
 export default SkillBadge;

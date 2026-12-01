@@ -1,10 +1,10 @@
-import styles from "./Header.module.css";
+import styles from './Header.module.css';
 
-function Header() {
+function Header({ title, subtitle }) {
   return (
     <header className={styles.header}>
-      <h1 className={styles.title}>Developer Profiles</h1>
-      <p className={styles.subtitle}>Meet the developers and explore their skills.</p>
+      <h1 className={styles.title}>{title}</h1>
+      {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
     </header>
   );
 }

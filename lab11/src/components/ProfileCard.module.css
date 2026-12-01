@@ -1,44 +1,50 @@
 .card {
-  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #ffffff;
   border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  padding: 20px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .available {
-  border-top: 5px solid #16a34a;
+  border-top: 4px solid #16a34a;
 }
 
 .unavailable {
-  border-top: 5px solid #9ca3af;
+  border-top: 4px solid #9ca3af;
+  opacity: 0.85;
 }
 
 .name {
-  margin: 0 0 6px;
-  font-size: 22px;
+  margin: 0;
+  font-size: 1.15rem;
 }
 
 .role {
-  margin: 0 0 6px;
+  margin: 0;
+  font-size: 0.9rem;
   color: #374151;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .email {
-  margin: 0 0 8px;
+  margin: 0;
+  font-size: 0.9rem;
   color: #6b7280;
 }
 
 .status {
-  margin: 0 0 12px;
-  font-weight: bold;
+  margin: 0;
+  font-weight: 700;
 }
 
 .available .status {
@@ -50,32 +56,39 @@
 }
 
 .levelTrack {
-  height: 10px;
-  background-color: #e5e7eb;
-  border-radius: 999px;
+  height: 8px;
   overflow: hidden;
+  background: #e5e7eb;
+  border-radius: 999px;
 }
 
 .levelFill {
   height: 100%;
-  background-color: #2563eb;
+  background: #2563eb;
 }
 
 .levelText {
-  margin: 8px 0 12px;
-  color: #4b5563;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
 }
 
 .button {
-  margin-top: 12px;
-  padding: 8px 14px;
+  margin-top: auto;
+  padding: 8px 12px;
   border: none;
   border-radius: 8px;
-  background-color: #111827;
+  background: #2563eb;
   color: #ffffff;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.button:hover {
-  background-color: #374151;
+.button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
 }
